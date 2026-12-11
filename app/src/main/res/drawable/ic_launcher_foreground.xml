@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <!-- Subtle Outer Glass Ring -->
+    <path
+        android:fillColor="#14FFFFFF"
+        android:pathData="M54,24A30,30 0 1,1 53.99,24Z"
+        android:strokeWidth="1.2"
+        android:strokeColor="#33A78BFA" />
+
+    <!-- Right Wing of V (Electric Violet -> Cyan Gradient) -->
+    <path android:pathData="M54,75L47.5,63L65.5,35C66.8,33 69.5,32.5 71.5,33.8C73.5,35.1 74,37.8 72.7,39.8L54,75Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="72"
+                android:endY="34"
+                android:startX="49"
+                android:startY="73"
+                android:type="linear">
+                <item
+                    android:color="#FF7C3AED"
+                    android:offset="0.0" />
+                <item
+                    android:color="#FF06B6D4"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Left Wing of V (Pure Crisp White -> Soft Violet Highlight) -->
+    <path android:pathData="M54,75L35.3,39.8C34,37.8 34.5,35.1 36.5,33.8C38.5,32.5 41.2,33 42.5,35L57.5,68.5L54,75Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="56"
+                android:endY="73"
+                android:startX="36"
+                android:startY="35"
+                android:type="linear">
+                <item
+                    android:color="#FFFFFFFF"
+                    android:offset="0.0" />
+                <item
+                    android:color="#FFDDD6FE"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Cyan Accent Focus Dot -->
+    <path
+        android:fillColor="#FF06B6D4"
+        android:pathData="M54,36m-3.2,0a3.2,3.2 0,1 1,6.4 0a3.2,3.2 0,1 1,-6.4 0" />
+</vector>
