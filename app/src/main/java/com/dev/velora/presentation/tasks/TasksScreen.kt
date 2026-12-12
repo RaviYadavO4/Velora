@@ -326,6 +326,7 @@ fun TasksScreen(
                                 }
                             }
                         },
+
                         modifier = Modifier.animateItem()
                     )
                 }
