@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="app/src/main/res/drawable/ic_launcher_foreground.xml" width="96" height="96" alt="VELORA Logo"/>
+  <img src="docs/velora_logo.png" width="96" alt="VELORA Logo">
 
 # VELORA
 ### Personal Productivity & Life Organizer
