@@ -12,7 +12,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -107,7 +107,23 @@ fun TaskDetailsScreen(
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
-        containerColor = MaterialTheme.colorScheme.background
+        containerColor = Color.Transparent,
+        bottomBar = {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.background.copy(alpha = 0.92f))
+                    .navigationBarsPadding()
+                    .padding(horizontal = spacing.screenHorizontal, vertical = 12.dp)
+            ) {
+                VeloraButton(
+                    text = if (uiState.isEditMode) "Save Changes" else "Create Task",
+                    leadingIcon = Icons.Rounded.Check,
+                    onClick = viewModel::onSaveTask,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        }
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -118,7 +134,7 @@ fun TaskDetailsScreen(
                     horizontal = spacing.screenHorizontal,
                     vertical = spacing.screenVertical
                 ),
-            verticalArrangement = Arrangement.spacedBy(spacing.large)
+            verticalArrangement = Arrangement.spacedBy(spacing.default)
         ) {
             // Top Bar
             Row(
@@ -177,8 +193,8 @@ fun TaskDetailsScreen(
                         label = "Description",
                         placeholder = "Add notes, subtasks, or context...",
                         singleLine = false,
-                        minLines = 3,
-                        maxLines = 6
+                        minLines = 2,
+                        maxLines = 5
                     )
                 }
             }
@@ -203,12 +219,12 @@ fun TaskDetailsScreen(
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(radius.medium))
                                     .background(
-                                        if (selected) accent.copy(alpha = 0.22f)
-                                        else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+                                        if (selected) accent.copy(alpha = 0.20f)
+                                        else Color.White.copy(alpha = 0.04f)
                                     )
                                     .border(
                                         width = 1.dp,
-                                        color = if (selected) accent else MaterialTheme.colorScheme.outlineVariant,
+                                        color = if (selected) accent.copy(alpha = 0.7f) else Color.White.copy(alpha = 0.08f),
                                         shape = RoundedCornerShape(radius.medium)
                                     )
                                     .clickable { viewModel.onCategorySelected(category) }
@@ -252,12 +268,12 @@ fun TaskDetailsScreen(
                                     .weight(1f)
                                     .clip(RoundedCornerShape(radius.medium))
                                     .background(
-                                        if (selected) accent.copy(alpha = 0.25f)
-                                        else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+                                        if (selected) accent.copy(alpha = 0.22f)
+                                        else Color.White.copy(alpha = 0.04f)
                                     )
                                     .border(
                                         width = 1.dp,
-                                        color = if (selected) accent else MaterialTheme.colorScheme.outlineVariant,
+                                        color = if (selected) accent.copy(alpha = 0.7f) else Color.White.copy(alpha = 0.08f),
                                         shape = RoundedCornerShape(radius.medium)
                                     )
                                     .clickable { viewModel.onPrioritySelected(priority) }
@@ -282,12 +298,11 @@ fun TaskDetailsScreen(
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.secondary
                     )
-// Due Date Picker Row
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(radius.medium))
-                            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+                            .background(Color.White.copy(alpha = 0.04f))
                             .clickable { showDatePicker = true }
                             .padding(horizontal = 14.dp, vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically,
@@ -330,7 +345,6 @@ fun TaskDetailsScreen(
                             }
                         }
                     }
-// Mark Completed Toggle (visible in edit mode)
                     if (uiState.isEditMode) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -354,14 +368,6 @@ fun TaskDetailsScreen(
                     }
                 }
             }
-// Primary Save Action
-            VeloraButton(
-                text = if (uiState.isEditMode) "Save Changes" else "Create Task",
-                leadingIcon = Icons.Rounded.Check,
-                onClick = viewModel::onSaveTask,
-                modifier = Modifier.fillMaxWidth()
-            )
-            Spacer(modifier = Modifier.height(spacing.extraLarge))
         }
     }
 }

@@ -11,9 +11,13 @@ class UserPreferencesRepositoryImpl @Inject constructor(
     private val dataSource: VeloraPreferencesDataSource
 ) : UserPreferencesRepository {
 
+    override val userName: Flow<String> = dataSource.userName
     override val themeMode: Flow<ThemeMode> = dataSource.themeMode
     override val defaultSortOption: Flow<TaskSortOption> = dataSource.defaultSortOption
     override val showCompletedTasks: Flow<Boolean> = dataSource.showCompletedTasks
+
+    override suspend fun setUserName(name: String) =
+        dataSource.setUserName(name)
 
     override suspend fun setThemeMode(themeMode: ThemeMode) =
         dataSource.setThemeMode(themeMode)

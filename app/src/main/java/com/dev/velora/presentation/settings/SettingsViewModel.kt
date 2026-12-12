@@ -23,11 +23,13 @@ class SettingsViewModel @Inject constructor(
 ) : ViewModel() {
 
     val uiState: StateFlow<SettingsUiState> = combine(
+        preferencesUseCase.userName,
         preferencesUseCase.themeMode,
         preferencesUseCase.defaultSortOption,
         getProductivityStatsUseCase()
-    ) { themeMode, defaultSort, stats ->
+    ) { userName, themeMode, defaultSort, stats ->
         SettingsUiState(
+            userName = userName,
             themeMode = themeMode,
             defaultSortOption = defaultSort,
             stats = stats
@@ -37,6 +39,12 @@ class SettingsViewModel @Inject constructor(
         started = SharingStarted.WhileSubscribed(5_000L),
         initialValue = SettingsUiState()
     )
+
+    fun onUserNameChange(newName: String) {
+        viewModelScope.launch {
+            preferencesUseCase.updateUserName(newName)
+        }
+    }
 
     fun onThemeModeSelected(mode: ThemeMode) {
         viewModelScope.launch {

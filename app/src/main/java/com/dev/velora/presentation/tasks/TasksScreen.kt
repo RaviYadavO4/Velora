@@ -22,10 +22,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.FilterList
 import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.TaskAlt
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
@@ -44,9 +42,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.dev.velora.R
 import com.dev.velora.core.designsystem.VeloraCard
 import com.dev.velora.core.designsystem.VeloraIconButton
-import com.dev.velora.core.designsystem.VeloraTaskItemCard
+import com.dev.velora.core.designsystem.VeloraLottieAnimation
+import com.dev.velora.core.designsystem.VeloraSwipeableTaskCard
 import com.dev.velora.core.designsystem.VeloraTextField
 import com.dev.velora.core.designsystem.VeloraTheme
 import com.dev.velora.core.designsystem.accentColor
@@ -81,7 +81,7 @@ fun TasksScreen(
                 start = spacing.screenHorizontal,
                 end = spacing.screenHorizontal,
                 top = spacing.screenVertical,
-                bottom = 100.dp
+                bottom = 110.dp
             ),
             verticalArrangement = Arrangement.spacedBy(spacing.medium)
         ) {
@@ -153,8 +153,14 @@ fun TasksScreen(
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = MaterialTheme.colorScheme.primary,
                                 selectedLabelColor = Color.White,
-                                containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                containerColor = Color.White.copy(alpha = 0.05f),
                                 labelColor = MaterialTheme.colorScheme.onSurfaceVariant
+                            ),
+                            border = FilterChipDefaults.filterChipBorder(
+                                enabled = true,
+                                selected = selected,
+                                borderColor = Color.White.copy(alpha = 0.1f),
+                                selectedBorderColor = MaterialTheme.colorScheme.primary
                             )
                         )
                     }
@@ -264,10 +270,10 @@ fun TasksScreen(
                     }
                 }
             }
-// Task Items or Empty State
+// Task Items or Radar Lottie Empty State
             if (!uiState.isLoading && uiState.tasks.isEmpty()) {
                 item(key = "tasks_empty") {
-                    Spacer(modifier = Modifier.height(spacing.large))
+                    Spacer(modifier = Modifier.height(spacing.medium))
                     VeloraCard(
                         onClick = onNavigateToCreateTask,
                         modifier = Modifier.fillMaxWidth()
@@ -279,10 +285,9 @@ fun TasksScreen(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(spacing.small)
                         ) {
-                            Icon(
-                                imageVector = Icons.Rounded.TaskAlt,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.secondary
+                            VeloraLottieAnimation(
+                                rawResId = R.raw.velora_radar_scan,
+                                size = 110.dp
                             )
                             Text(
                                 text = "No matching tasks found",
@@ -302,7 +307,7 @@ fun TasksScreen(
                     items = uiState.tasks,
                     key = { "task_${it.id}" }
                 ) { task ->
-                    VeloraTaskItemCard(
+                    VeloraSwipeableTaskCard(
                         task = task,
                         onToggleComplete = { completed ->
                             viewModel.onToggleTaskCompletion(task.id, completed)

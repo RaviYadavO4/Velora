@@ -18,6 +18,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.CleaningServices
+import androidx.compose.material.icons.rounded.PersonOutline
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -40,6 +41,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dev.velora.core.designsystem.VeloraButton
 import com.dev.velora.core.designsystem.VeloraButtonVariant
 import com.dev.velora.core.designsystem.VeloraCard
+import com.dev.velora.core.designsystem.VeloraTextField
 import com.dev.velora.core.designsystem.VeloraTheme
 import com.dev.velora.domain.model.TaskSortOption
 import com.dev.velora.domain.model.ThemeMode
@@ -69,7 +71,7 @@ fun SettingsScreen(
                 start = spacing.screenHorizontal,
                 end = spacing.screenHorizontal,
                 top = spacing.screenVertical,
-                bottom = 100.dp
+                bottom = 110.dp
             ),
             verticalArrangement = Arrangement.spacedBy(spacing.default)
         ) {
@@ -85,6 +87,26 @@ fun SettingsScreen(
                         style = MaterialTheme.typography.headlineLarge,
                         color = MaterialTheme.colorScheme.onBackground
                     )
+                }
+            }
+
+            // Personalization (User Name)
+            item(key = "profile_card") {
+                VeloraCard(modifier = Modifier.fillMaxWidth()) {
+                    Column(verticalArrangement = Arrangement.spacedBy(spacing.small)) {
+                        Text(
+                            text = "PERSONALIZATION",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.secondary
+                        )
+                        VeloraTextField(
+                            value = uiState.userName,
+                            onValueChange = viewModel::onUserNameChange,
+                            placeholder = "Enter your name for daily greetings",
+                            leadingIcon = Icons.Rounded.PersonOutline,
+                            showClearButton = true
+                        )
+                    }
                 }
             }
 

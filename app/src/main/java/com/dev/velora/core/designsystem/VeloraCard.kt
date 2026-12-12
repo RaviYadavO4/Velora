@@ -17,7 +17,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -28,8 +27,8 @@ import androidx.compose.ui.unit.dp
 fun VeloraCard(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
-    cornerRadius: Dp = VeloraTheme.radius.large,
-    contentPadding: Dp = VeloraTheme.spacing.cardPadding,
+    cornerRadius: Dp = 22.dp,
+    contentPadding: Dp = 18.dp,
     elevated: Boolean = true,
     content: @Composable ColumnScope.() -> Unit
 ) {
@@ -37,9 +36,9 @@ fun VeloraCard(
     val isPressed by interactionSource.collectIsPressedAsState()
 
     val scale by animateFloatAsState(
-        targetValue = if (isPressed && onClick != null) 0.97f else 1f,
+        targetValue = if (isPressed && onClick != null) 0.98f else 1f,
         animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
+            dampingRatio = Spring.DampingRatioNoBouncy,
             stiffness = Spring.StiffnessMediumLow
         ),
         label = "velora_card_scale"
@@ -48,8 +47,8 @@ fun VeloraCard(
     val shape = RoundedCornerShape(cornerRadius)
     val borderBrush = Brush.verticalGradient(
         colors = listOf(
-            Color.White.copy(alpha = 0.16f),
-            VeloraTheme.colors.glassBorder.copy(alpha = 0.35f)
+            Color.White.copy(alpha = 0.12f),
+            Color.White.copy(alpha = 0.03f)
         )
     )
 
@@ -59,18 +58,6 @@ fun VeloraCard(
                 scaleX = scale
                 scaleY = scale
             }
-            .then(
-                if (elevated) {
-                    Modifier.shadow(
-                        elevation = 8.dp,
-                        shape = shape,
-                        ambientColor = Color.Black.copy(alpha = 0.45f),
-                        spotColor = VioletPrimary.copy(alpha = 0.25f)
-                    )
-                } else {
-                    Modifier
-                }
-            )
             .clip(shape)
             .background(VeloraTheme.colors.glassGradient)
             .border(width = 1.dp, brush = borderBrush, shape = shape)

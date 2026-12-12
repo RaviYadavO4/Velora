@@ -9,9 +9,14 @@ import javax.inject.Inject
 class ManageUserPreferencesUseCase @Inject constructor(
     private val preferencesRepository: UserPreferencesRepository
 ) {
+    val userName: Flow<String> = preferencesRepository.userName
     val themeMode: Flow<ThemeMode> = preferencesRepository.themeMode
     val defaultSortOption: Flow<TaskSortOption> = preferencesRepository.defaultSortOption
     val showCompletedTasks: Flow<Boolean> = preferencesRepository.showCompletedTasks
+
+    suspend fun updateUserName(name: String) {
+        preferencesRepository.setUserName(name.trim())
+    }
 
     suspend fun updateThemeMode(themeMode: ThemeMode) {
         preferencesRepository.setThemeMode(themeMode)

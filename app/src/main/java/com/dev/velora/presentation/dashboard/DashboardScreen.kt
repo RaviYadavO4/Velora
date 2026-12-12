@@ -1,5 +1,9 @@
 package com.dev.velora.presentation.dashboard
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -8,13 +12,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -25,8 +26,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.dev.velora.R
 import com.dev.velora.core.designsystem.VeloraCard
 import com.dev.velora.core.designsystem.VeloraIconButton
+import com.dev.velora.core.designsystem.VeloraLottieAnimation
 import com.dev.velora.core.designsystem.VeloraTaskItemCard
 import com.dev.velora.core.designsystem.VeloraTheme
 
@@ -41,13 +44,15 @@ fun DashboardScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val spacing = VeloraTheme.spacing
 
+    val allTasksCompleted = uiState.stats.totalTasks > 0 && uiState.stats.pendingTasks == 0
+
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(
             start = spacing.screenHorizontal,
             end = spacing.screenHorizontal,
             top = spacing.screenVertical,
-            bottom = 100.dp
+            bottom = 110.dp
         ),
         verticalArrangement = Arrangement.spacedBy(spacing.large)
     ) {
@@ -85,6 +90,39 @@ fun DashboardScreen(
             ProductivityOverviewCard(stats = uiState.stats)
         }
 
+        // 100% Completion Celebration Banner (Lottie: velora_zen_spark)
+        item(key = "zen_celebration") {
+            AnimatedVisibility(
+                visible = allTasksCompleted,
+                enter = fadeIn() + expandVertically(),
+                exit = shrinkVertically()
+            ) {
+                VeloraCard(modifier = Modifier.fillMaxWidth()) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(spacing.medium)
+                    ) {
+                        VeloraLottieAnimation(
+                            rawResId = R.raw.velora_zen_spark,
+                            size = 62.dp
+                        )
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "100% Flow Achieved",
+                                style = MaterialTheme.typography.titleMedium,
+                                color = VeloraTheme.colors.success
+                            )
+                            Text(
+                                text = "Every single task is complete. Take a calm breather!",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
         // Today's Tasks Section Header
         item(key = "today_header") {
             Row(
@@ -117,12 +155,11 @@ fun DashboardScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(spacing.medium)
                     ) {
-                        Icon(
-                            imageVector = Icons.Rounded.AutoAwesome,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.secondary
+                        VeloraLottieAnimation(
+                            rawResId = R.raw.velora_calm_orb,
+                            size = 64.dp
                         )
-                        Column {
+                        Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 text = "Clear schedule for today",
                                 style = MaterialTheme.typography.titleSmall,

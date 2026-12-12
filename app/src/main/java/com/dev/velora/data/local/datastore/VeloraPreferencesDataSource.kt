@@ -27,6 +27,7 @@ class VeloraPreferencesDataSource @Inject constructor(
     @ApplicationContext private val context: Context
 ) {
     private object Keys {
+        val USER_NAME = stringPreferencesKey("user_name")
         val THEME_MODE = stringPreferencesKey("theme_mode")
         val DEFAULT_SORT = stringPreferencesKey("default_sort_option")
         val SHOW_COMPLETED = booleanPreferencesKey("show_completed_tasks")
@@ -41,6 +42,10 @@ class VeloraPreferencesDataSource @Inject constructor(
             }
         }
 
+    val userName: Flow<String> = safeDataFlow.map { prefs ->
+        prefs[Keys.USER_NAME].orEmpty()
+    }
+
     val themeMode: Flow<ThemeMode> = safeDataFlow.map { prefs ->
         val raw = prefs[Keys.THEME_MODE] ?: ThemeMode.DARK.name
         ThemeMode.fromName(raw)
@@ -53,6 +58,12 @@ class VeloraPreferencesDataSource @Inject constructor(
 
     val showCompletedTasks: Flow<Boolean> = safeDataFlow.map { prefs ->
         prefs[Keys.SHOW_COMPLETED] ?: true
+    }
+
+    suspend fun setUserName(name: String) {
+        context.veloraDataStore.edit { prefs ->
+            prefs[Keys.USER_NAME] = name
+        }
     }
 
     suspend fun setThemeMode(mode: ThemeMode) {
