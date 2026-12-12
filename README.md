@@ -1,6 +1,6 @@
 <div align="center">
 
- <img src="docs/velora_logo.png" width="96" height="96" alt="VELORA Logo"/>
+<img src="docs/velora_logo.png" width="96" height="96" alt="VELORA Logo"/>
 
 # VELORA
 ### Personal Productivity & Life Organizer
@@ -33,25 +33,29 @@
 
 ## 📖 Overview
 
-**VELORA** is a modern personal productivity and task management application crafted for clarity, speed, and zero-latency offline performance. Built around a **Deep Navy (`#080C18`), Electric Violet (`#7C3AED`), and Cyan (`#06B6D4`)** glassmorphic design system, it combines fluid spring micro-interactions with strict architectural separation.
+**VELORA** is a modern personal productivity and task management application crafted for clarity, speed, and zero-latency offline performance. Built around a **Deep Navy (`#0A0F1D`), Electric Violet (`#8B5CF6`), and Cyan (`#22D3EE`)** glassmorphic design system, it combines fluid spring micro-interactions, custom Lottie animations, and strict architectural separation.
 
 ---
 
 ## ✨ Features
 
 - **📊 Daily Productivity Dashboard**
-    - Dynamic time-based greeting and live date header.
+    - Personalized time-based greeting (*Good morning, Ravi*) and live date header.
     - Custom **Canvas** productivity pulse ring with gradient sweep, ambient radial glow, and smooth progress animations.
     - At-a-glance metrics for *Completed*, *Pending*, *Today*, and *Overdue* tasks.
-- **✅ Full Task Lifecycle (CRUD)**
+- **✅ Full Task Lifecycle & Swipe Gestures**
     - Create, edit, inspect, complete, and delete tasks seamlessly.
-    - Instant **Undo Snackbar** recovery upon accidental task deletion.
+    - **Swipe Right** on any task card to toggle completion with Emerald visual feedback.
+    - **Swipe Left** to delete with instant **Undo Snackbar** recovery.
+- **🎞️ Custom Lottie Micro-Animations**
+    - Context-aware vector animations (`velora_calm_orb`, `velora_radar_scan`, `velora_zen_spark`) for empty states and 100% daily completion celebrations.
 - **🔍 Real-Time Search, Filtering & Sorting**
     - Live search across task titles and descriptions.
     - Multi-dimensional filtering by **Category** (*Work, Personal, Health, Finance, Learning, Other*), **Priority** (*Low, Medium, High, Urgent*), and **Status** (*All, Active, Completed*).
     - Flexible sorting by priority, due date, creation time, or alphabetical order.
-- **🎨 Dynamic Theme Engine**
+- **🎨 Dynamic Theme Engine & Floating NavBar**
     - Instant switching between **Deep Navy Dark**, **Clean Light**, and **System Default** themes persisted via Jetpack DataStore.
+    - Spring-animated floating glassmorphic capsule bottom navigation bar.
 - **📴 100% Offline-First**
     - Zero network dependency—all tasks and user preferences are persisted locally with reactive Kotlin `Flow` updates.
 
@@ -73,7 +77,7 @@
 
 VELORA strictly enforces **Clean Architecture** and **Unidirectional Data Flow (UDF)** across three decoupled layers:
 
-```text
+<pre>
 ┌───────────────────────────────────────────────────────────────────────┐
 │                         PRESENTATION LAYER                            │
 │    Jetpack Compose Screens  ◄──── StateFlow ────►  Hilt ViewModels    │
@@ -95,36 +99,91 @@ VELORA strictly enforces **Clean Architecture** and **Unidirectional Data Flow (
 │    • Room Database (TaskEntity, TaskDao, VeloraDatabase)              │
 │    • Jetpack Preferences DataStore (VeloraPreferencesDataSource)      │
 └───────────────────────────────────────────────────────────────────────┘
-```
+</pre>
 
 ### 📂 Package Structure
 
-```text
-com.dev.velora
-├── core
-│   ├── designsystem       # Color tokens, Typography, Spacing, VeloraCard, VeloraButton, VeloraTextField
-│   ├── navigation         # Type-safe routes, NavHost & floating glassmorphic bottom bar
-│   └── util               # DateTimeUtils & relative due-date formatters
-├── data
-│   ├── local
-│   │   ├── dao            # Room Data Access Objects
-│   │   ├── database       # VeloraDatabase setup
-│   │   ├── datastore      # Preferences DataStore data source
-│   │   └── entity         # Room entities
-│   ├── mapper             # Bidirectional Entity <-> Domain mappers
-│   └── repository         # Repository implementations
-├── di                     # Dagger Hilt modules (DatabaseModule, RepositoryModule)
-├── domain
-│   ├── model              # Pure Kotlin domain models & enums (zero Android dependencies)
-│   ├── repository         # Repository contracts
-│   └── usecase            # Encapsulated business logic & validation
-└── presentation
-    ├── dashboard          # DashboardScreen, DashboardViewModel & Canvas Productivity Ring
-    ├── tasks              # TasksScreen, TasksViewModel & expandable Filter/Sort panel
-    ├── taskdetails        # Create/Edit Task screen, validation & Material 3 DatePicker
-    └── settings           # Theme switcher, default sort preference & productivity stats
-```
+<pre>
+📁 com.dev.velora
+├── 📁 core
+│   ├── 📁 designsystem
+│   │   ├── 🟣 VeloraColor.kt              # Serene Midnight, Violet & Cyan palette tokens
+│   │   ├── 🟣 VeloraTypography.kt         # Material 3 type hierarchy
+│   │   ├── 🟣 VeloraSpacing.kt            # Spacing & corner-radius CompositionLocals
+│   │   ├── 🟣 VeloraCard.kt               # Soft-lit glassmorphic container
+│   │   ├── 🟣 VeloraButton.kt             # Gradient CTA & secondary buttons
+│   │   ├── 🟣 VeloraTextField.kt          # Outlined input with clear action
+│   │   ├── 🟣 VeloraIconButton.kt         # Spring-animated glass icon button
+│   │   ├── 🟣 VeloraTaskItemCard.kt       # Task card with animated checkbox & pills
+│   │   ├── 🟣 VeloraSwipeableTaskCard.kt  # Swipe-to-complete & swipe-to-delete wrapper
+│   │   └── 🟣 VeloraLottieAnimation.kt    # Reusable Lottie composition player
+│   ├── 📁 navigation
+│   │   ├── 🟣 VeloraDestination.kt        # Type-safe routes & bottom destinations
+│   │   └── 🟣 VeloraAppShell.kt           # NavHost & floating glass capsule navbar
+│   └── 📁 util
+│       └── 🟣 DateTimeUtils.kt            # Relative due-date & overdue helpers
+├── 📁 data
+│   ├── 📁 local
+│   │   ├── 📁 dao
+│   │   │   └── 🟣 TaskDao.kt              # Room DAO queries & reactive Flows
+│   │   ├── 📁 database
+│   │   │   └── 🟣 VeloraDatabase.kt       # Room database configuration
+│   │   ├── 📁 datastore
+│   │   │   └── 🟣 VeloraPreferencesDataSource.kt # DataStore user settings
+│   │   └── 📁 entity
+│   │       └── 🟣 TaskEntity.kt           # Room SQLite table entity
+│   ├── 📁 mapper
+│   │   └── 🟣 TaskMapper.kt               # Bidirectional Entity <-> Domain mappers
+│   └── 📁 repository
+│       ├── 🟣 TaskRepositoryImpl.kt       # Task repository implementation
+│       └── 🟣 UserPreferencesRepositoryImpl.kt # Preferences repository implementation
+├── 📁 di
+│   ├── 🟣 DatabaseModule.kt               # Hilt Room & DAO providers
+│   └── 🟣 RepositoryModule.kt             # Hilt repository bindings
+├── 📁 domain
+│   ├── 📁 model
+│   │   ├── 🟣 Task.kt                     # Core pure Kotlin task model
+│   │   ├── 🟣 TaskCategory.kt             # Category enum
+│   │   ├── 🟣 TaskPriority.kt             # Priority enum
+│   │   ├── 🟣 TaskSortOption.kt           # Sort options enum
+│   │   ├── 🟣 ThemeMode.kt                # Dark / Light / System enum
+│   │   └── 🟣 ProductivityStats.kt        # Completion metrics model
+│   ├── 📁 repository
+│   │   ├── 🟣 TaskRepository.kt           # Task repository contract
+│   │   └── 🟣 UserPreferencesRepository.kt # Preferences contract
+│   └── 📁 usecase
+│       ├── 🟣 AddTaskUseCase.kt           # Validation & task insertion
+│       ├── 🟣 UpdateTaskUseCase.kt        # Validation & task updates
+│       ├── 🟣 DeleteTaskUseCase.kt        # Single & bulk task deletion
+│       ├── 🟣 GetTaskByIdUseCase.kt       # Single task observer
+│       ├── 🟣 ToggleTaskCompletionUseCase.kt # Completion state toggle
+│       ├── 🟣 GetFilteredTasksUseCase.kt  # Search, filter & sort engine
+│       ├── 🟣 GetProductivityStatsUseCase.kt # Analytics calculator
+│       └── 🟣 ManageUserPreferencesUseCase.kt # Name, theme & sort preferences
+└── 📁 presentation
+    ├── 📁 dashboard
+    │   ├── 🟣 DashboardScreen.kt          # Home dashboard & Lottie celebration
+    │   ├── 🟣 DashboardViewModel.kt       # Reactive dashboard StateFlow
+    │   ├── 🟣 DashboardUiState.kt         # Immutable dashboard state
+    │   └── 🟣 ProductivityOverviewCard.kt # Custom Canvas progress ring card
+    ├── 📁 tasks
+    │   ├── 🟣 TasksScreen.kt              # Task list, search, filters & swipe cards
+    │   ├── 🟣 TasksViewModel.kt           # Reactive filter/sort & undo state
+    │   └── 🟣 TasksUiState.kt             # Immutable tasks state
+    ├── 📁 taskdetails
+    │   ├── 🟣 TaskDetailsScreen.kt        # Create/Edit task form & sticky CTA
+    │   ├── 🟣 TaskDetailsViewModel.kt     # Form state, validation & CRUD actions
+    │   └── 🟣 TaskDetailsUiState.kt       # Immutable editor state
+    └── 📁 settings
+        ├── 🟣 SettingsScreen.kt           # Name input, theme switcher & analytics
+        ├── 🟣 SettingsViewModel.kt        # Settings StateFlow & actions
+        └── 🟣 SettingsUiState.kt          # Immutable settings state
 
+📁 app/src/main/res/raw
+├── 🟢 velora_calm_orb.json                # Breathing aurora orb animation
+├── 🟢 velora_radar_scan.json              # Empty-state radar scan animation
+└── 🟢 velora_zen_spark.json               # 100% completion checkmark spark
+</pre>
 ---
 
 ## 🛠️ Tech Stack
@@ -133,6 +192,7 @@ com.dev.velora
 | :--- | :--- |
 | **Language** | [Kotlin 2.1.0](https://kotlinlang.org) |
 | **UI & Design** | [Jetpack Compose](https://android.com), [Material 3](https://material.io), Custom Canvas & Spring Animations |
+| **Animations** | [Lottie Compose 6.6.2](https://github.com) + Compose `graphicsLayer` & `animateContentSize` |
 | **Architecture** | Clean Architecture, MVVM, Unidirectional Data Flow (`StateFlow`) |
 | **Dependency Injection** | [Dagger Hilt](https://dagger.dev) + KSP |
 | **Local Persistence** | [Room Database](https://android.com), [Preferences DataStore](https://android.com) |
@@ -152,10 +212,8 @@ com.dev.velora
 ### Installation
 
 1. **Clone the repository**
-   ```bash
-   git clone https://github.com/RaviYadavO4/Velora.git
-   cd Velora
-   ```
+   <pre>git clone https://github.com/RaviYadavO4/Velora.git</pre>
+cd Velora</pre>
 
 2. **Open in Android Studio**
     - Select **File → Open** and choose the cloned `Velora` directory.
@@ -164,9 +222,7 @@ com.dev.velora
 3. **Build & Run**
     - Connect an Android device or launch an emulator (API 26+).
     - Click **Run** (`Shift + F10`) or execute:
-      ```bash
-      ./gradlew installDebug
-      ```
+      <pre>./gradlew installDebug</pre>
 
 ---
 
@@ -175,13 +231,10 @@ com.dev.velora
 VELORA includes unit tests across Use Cases, Repositories, and ViewModels alongside Compose UI component tests:
 
 - **Run Unit Tests**
-  ```bash
-  ./gradlew testDebugUnitTest
-  ```
+  <pre>./gradlew testDebugUnitTest</pre>
+
 - **Run Instrumentation & Compose UI Tests**
-  ```bash
-  ./gradlew connectedDebugAndroidTest
-  ```
+  <pre>./gradlew connectedDebugAndroidTest</pre>
 
 ---
 
